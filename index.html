@@ -1,176 +1,84 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DARK LODER</title><style>
-*{margin:0;padding:0;box-sizing:border-box}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DARK LODER</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090d18;color:white;font-family:Arial;text-align:center}
+header{background:#151d31;padding:20px;font-size:26px;font-weight:bold;color:#00eaff}
+.card{background:#172238;margin:15px auto;padding:20px;border-radius:15px;max-width:440px}
+.result{font-size:42px;font-weight:bold;color:#00ff9d}
+.numbers{display:flex;justify-content:center;gap:15px}
+.num{background:#263957;padding:15px 25px;border-radius:10px;font-size:30px}
+#timer{font-size:38px;color:#ffcc00}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.grid div{background:#263957;padding:15px;border-radius:8px;font-size:20px}
+small{color:#9daecb}
+</style>
+</head>
+<body>
+<header>⚡ DARK LODER ⚡</header><div class="card">
+<small>DEMO RESULT</small>
+<div class="result" id="result">WAITING</div>
+</div><div class="card">
+<h3>NUMBER DISPLAY</h3>
+<div class="numbers">
+<div class="num" id="n1">-</div>
+<div class="num" id="n2">-</div>
+</div>
+<p>Period: <span id="period">-</span></p>
+</div><div class="card">
+<h3>COUNTDOWN</h3>
+<div id="timer">00:00</div>
+</div><div class="card">
+<h3>NUMBER BOARD</h3>
+<div class="grid" id="grid"></div>
+</div><p><small>Demo scoreboard — not a prediction service.</small></p><script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-body{
-background:#080808;
-color:white;
-font-family:Arial,sans-serif;
-padding:15px;
-}
+const firebaseConfig = {
+ apiKey: "AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
+ authDomain: "dark-loder.firebaseapp.com",
+ databaseURL: "https://dark-loder-default-rtdb.firebaseio.com",
+ projectId: "dark-loder",
+ storageBucket: "dark-loder.firebasestorage.app",
+ messagingSenderId: "355157551938",
+ appId: "1:355157551938:web:91c701680ff5fdb8a5f6db",
+ measurementId: "G-DJCXGRHDY2"
+};
 
-header{
-display:flex;
-justify-content:space-between;
-align-items:center;
-padding:18px 10px;
-border-bottom:1px solid #b68b28;
-}
+const app=initializeApp(firebaseConfig);
+const db=getDatabase(app);
+let deadline=0;
+let duration=60;
+let running=false;
 
-.logo{
-color:#e8b944;
-font-size:23px;
-font-weight:bold;
-}
-
-.live{
-color:#00ff85;
-font-size:13px;
-}
-
-.container{
-max-width:480px;
-margin:25px auto;
-}
-
-.card{
-background:linear-gradient(145deg,#191919,#090909);
-border:1px solid #b68b28;
-border-radius:15px;
-padding:25px 15px;
-text-align:center;
-box-shadow:0 0 18px #b68b2833;
-margin-bottom:20px;
-}
-
-.title{
-color:#e8b944;
-font-size:18px;
-margin-bottom:20px;
-}
-
-.result{
-font-size:45px;
-font-weight:bold;
-color:#e8b944;
-margin:15px;
-}
-
-.numbers{
-display:flex;
-justify-content:center;
-gap:20px;
-margin:25px;
-}
-
-.number{
-width:75px;
-height:75px;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-background:linear-gradient(145deg,#f3ce66,#9d6810);
-color:#111;
-font-size:32px;
-font-weight:bold;
-box-shadow:0 0 15px #d9a83266;
-}
-
-.label{
-color:#aaa;
-font-size:12px;
-margin-top:15px;
-}
-
-.period{
-color:#f4c65e;
-font-size:23px;
-margin-top:8px;
-}
-
-.timer{
-font-size:48px;
-font-weight:bold;
-color:#00ff91;
-margin-top:10px;
-}
-
-.balls{
-display:grid;
-grid-template-columns:repeat(5,1fr);
-gap:12px;
-}
-
-.ball{
-background:#222;
-border:1px solid #c79a35;
-border-radius:50%;
-width:48px;
-height:48px;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:19px;
-color:#f4c65e;
-}
-
-.history{
-color:#aaa;
-font-size:14px;
-}
-
-footer{
-text-align:center;
-padding:25px;
-color:#777;
-font-size:12px;
-}
-</style></head><body><header>
-<div class="logo">🐯 DARK LODER</div>
-<div class="live">● LIVE</div>
-</header><div class="container"><div class="card"><div class="title">NEXT RESULT</div><div class="result" id="result">BIG</div><div class="numbers">
-<div class="number" id="num1">6</div>
-<div class="number" id="num2">3</div>
-</div><div class="label">PERIOD NUMBER</div>
-<div class="period" id="period">50567</div><div class="label">COUNTDOWN TIMER</div>
-<div class="timer" id="timer">01:00</div></div><div class="card"><div class="title">NUMBER PANEL</div><div class="balls">
-<div class="ball">0</div>
-<div class="ball">1</div>
-<div class="ball">2</div>
-<div class="ball">3</div>
-<div class="ball">4</div>
-<div class="ball">5</div>
-<div class="ball">6</div>
-<div class="ball">7</div>
-<div class="ball">8</div>
-<div class="ball">9</div>
-</div></div><div class="card"><div class="title">RESULT HISTORY</div>
-<div class="history">Waiting for results...</div></div></div><footer>
-DARK LODER © 2026
-</footer><script>
-let seconds=60;
+onValue(ref(db,"display"),snap=>{
+ const d=snap.val();
+ if(!d)return;
+ document.getElementById("result").textContent=d.result||"WAITING";
+ document.getElementById("n1").textContent=d.number1??"-";
+ document.getElementById("n2").textContent=d.number2??"-";
+ document.getElementById("period").textContent=d.period||"-";
+ duration=Number(d.duration)||60;
+ deadline=Number(d.deadline)||0;
+ running=!!d.running;
+});
 
 function updateTimer(){
-let min=Math.floor(seconds/60);
-let sec=seconds%60;
-
-document.getElementById("timer").textContent=
-String(min).padStart(2,"0")+":"+
-String(sec).padStart(2,"0");
-
-seconds--;
-
-if(seconds<0){
-seconds=60;
+ let seconds=running?Math.max(0,Math.ceil((deadline-Date.now())/1000)):duration;
+ document.getElementById("timer").textContent=
+ String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+ String(seconds%60).padStart(2,"0");
 }
-}
+setInterval(updateTimer,250);
 
-updateTimer();
-setInterval(updateTimer,1000);
+for(let i=0;i<=9;i++){
+ const box=document.createElement("div");
+ box.textContent=i;
+ document.getElementById("grid").appendChild(box);
+}
 </script></body>
 </html>
