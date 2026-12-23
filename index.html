@@ -2,41 +2,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DARK LODER</title>
-<style>
+<title>DARK LODER</title><style>
 *{box-sizing:border-box}
-body{margin:0;background:#090d18;color:white;font-family:Arial;text-align:center}
-header{background:#151d31;padding:20px;font-size:26px;font-weight:bold;color:#00eaff}
-.card{background:#172238;margin:15px auto;padding:20px;border-radius:15px;max-width:440px}
-.result{font-size:42px;font-weight:bold;color:#00ff9d}
-.numbers{display:flex;justify-content:center;gap:15px}
-.num{background:#263957;padding:15px 25px;border-radius:10px;font-size:30px}
-#timer{font-size:38px;color:#ffcc00}
-.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-.grid div{background:#263957;padding:15px;border-radius:8px;font-size:20px}
-small{color:#9daecb}
-</style>
-</head>
-<body>
-<header>⚡ DARK LODER ⚡</header><div class="card">
-<small>DEMO RESULT</small>
+
+body{
+ margin:0;
+ background:#080b0a;
+ color:#00ff66;
+ font-family:monospace;
+ padding:12px;
+}
+
+header{
+ background:#101510;
+ border:1px solid #00a844;
+ padding:18px 10px;
+ text-align:center;
+ font-size:23px;
+ font-weight:bold;
+ color:#00ff66;
+ margin-bottom:18px;
+}
+
+.terminal{
+ max-width:480px;
+ margin:auto;
+}
+
+.line{
+ color:#00ff66;
+ font-size:13px;
+ margin:12px 0;
+}
+
+.card{
+ background:#0d130f;
+ border:1px solid #087b35;
+ padding:18px;
+ margin-bottom:14px;
+ border-radius:5px;
+}
+
+.label{
+ color:#8aab91;
+ font-size:12px;
+ margin-bottom:12px;
+}
+
+.result{
+ font-size:38px;
+ font-weight:bold;
+ color:#00ff66;
+}
+
+.numbers{
+ display:flex;
+ gap:15px;
+}
+
+.num{
+ border:1px solid #00a844;
+ padding:15px 25px;
+ font-size:30px;
+ color:#00ff66;
+ background:#101a12;
+}
+
+.value{
+ color:#00ff66;
+ font-size:18px;
+}
+
+#timer{
+ font-size:38px;
+ color:#00ff66;
+}
+
+.footer{
+ text-align:center;
+ color:#68816d;
+ font-size:11px;
+ margin-top:25px;
+}
+</style></head><body><div class="terminal"><header>
+DARK_LODER_TERMINAL
+</header><div class="line">
+root@dark-loder:~$ system_status
+</div><div class="card">
+<div class="label">[ DEMO RESULT ]</div>
 <div class="result" id="result">WAITING</div>
 </div><div class="card">
-<h3>NUMBER DISPLAY</h3>
-<div class="numbers">
+<div class="label">[ NUMBER DISPLAY ]</div><div class="numbers">
 <div class="num" id="n1">-</div>
 <div class="num" id="n2">-</div>
-</div>
-<p>Period: <span id="period">-</span></p>
+</div><p class="value">
+PERIOD: <span id="period">-</span>
+</p>
 </div><div class="card">
-<h3>COUNTDOWN</h3>
+<div class="label">[ COUNTDOWN TIMER ]</div>
 <div id="timer">00:00</div>
-</div><div class="card">
-<h3>NUMBER BOARD</h3>
-<div class="grid" id="grid"></div>
-</div><p><small>Demo scoreboard — not a prediction service.</small></p><script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,onValue} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+</div><div class="line">
+root@dark-loder:~$ connection_status: ONLINE
+</div><div class="footer">
+DARK LODER | DEMO DISPLAY SYSTEM
+</div></div><script type="module">
+
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+
+import {getDatabase,ref,onValue}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig = {
  apiKey: "AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
@@ -51,34 +126,40 @@ const firebaseConfig = {
 
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
+
 let deadline=0;
 let duration=60;
 let running=false;
 
 onValue(ref(db,"display"),snap=>{
+
  const d=snap.val();
  if(!d)return;
+
  document.getElementById("result").textContent=d.result||"WAITING";
  document.getElementById("n1").textContent=d.number1??"-";
  document.getElementById("n2").textContent=d.number2??"-";
  document.getElementById("period").textContent=d.period||"-";
+
  duration=Number(d.duration)||60;
  deadline=Number(d.deadline)||0;
  running=!!d.running;
+
 });
 
 function updateTimer(){
- let seconds=running?Math.max(0,Math.ceil((deadline-Date.now())/1000)):duration;
+
+ let seconds=running
+ ?Math.max(0,Math.ceil((deadline-Date.now())/1000))
+ :duration;
+
  document.getElementById("timer").textContent=
  String(Math.floor(seconds/60)).padStart(2,"0")+":"+
  String(seconds%60).padStart(2,"0");
+
 }
+
 setInterval(updateTimer,250);
 
-for(let i=0;i<=9;i++){
- const box=document.createElement("div");
- box.textContent=i;
- document.getElementById("grid").appendChild(box);
-}
 </script></body>
 </html>
