@@ -7,105 +7,318 @@
 
 body{
  margin:0;
- background:#080b0a;
- color:#00ff66;
- font-family:monospace;
- padding:12px;
+ background:
+ radial-gradient(ellipse at top,#4a2108,#100800 65%,#080503);
+ color:#ffe4a0;
+ font-family:Arial,sans-serif;
+ padding:10px;
 }
 
-header{
- background:#101510;
- border:1px solid #00a844;
- padding:18px 10px;
- text-align:center;
- font-size:23px;
- font-weight:bold;
- color:#00ff66;
- margin-bottom:18px;
-}
-
-.terminal{
- max-width:480px;
+.top{
+ max-width:500px;
  margin:auto;
+ height:100px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:8px;
 }
 
-.line{
- color:#00ff66;
+.icon{
+ width:58px;
+ height:58px;
+ border:2px solid #b77a12;
+ border-radius:17px;
+ display:grid;
+ place-items:center;
+ background:#170d05;
+ color:#ffce39;
+ font-size:28px;
+}
+
+.brand{
+ flex:1;
+ text-align:center;
+ font-size:22px;
+ font-weight:900;
+ color:#ffcf38;
+ text-shadow:0 0 15px #d58b00;
+ letter-spacing:2px;
+}
+
+.main{
+ max-width:500px;
+ margin:auto;
+ padding:18px 15px;
+ border:3px solid #e9b82d;
+ border-radius:38px;
+ background:linear-gradient(145deg,#160c04,#251306,#100802);
+ box-shadow:0 0 25px #d68c2470;
+}
+
+.status{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ background:#120a05;
+ border:1px solid #79501a;
+ border-radius:40px;
+ padding:13px;
  font-size:13px;
- margin:12px 0;
+ font-weight:bold;
+ letter-spacing:2px;
 }
 
-.card{
- background:#0d130f;
- border:1px solid #087b35;
- padding:18px;
- margin-bottom:14px;
- border-radius:5px;
+.ready{color:#fff0a8}
+
+.active{
+ background:linear-gradient(120deg,#e49b00,#ffe95a);
+ color:#291600;
+ border-radius:30px;
+ padding:13px;
+}
+
+.badge{
+ margin:23px auto 28px;
+ text-align:center;
+ border:2px solid #c99432;
+ border-radius:35px;
+ padding:14px;
+ max-width:250px;
+ font-size:13px;
+ font-weight:bold;
+ letter-spacing:3px;
+}
+
+.resultbox{
+ background:#150b05;
+ border:2px solid #76501e;
+ border-radius:25px;
+ padding:25px 10px;
+ text-align:center;
+ box-shadow:inset 0 0 20px #000;
 }
 
 .label{
- color:#8aab91;
- font-size:12px;
- margin-bottom:12px;
+ font-size:13px;
+ letter-spacing:3px;
+ color:#e4c17b;
 }
 
 .result{
- font-size:38px;
+ font-size:65px;
+ font-weight:900;
+ color:#ffca31;
+ text-shadow:0 0 18px #d18a00;
+ margin:20px 0;
+}
+
+.divider{
+ border-top:2px dashed #775329;
+ margin:15px 12px;
+}
+
+.pair{
+ font-size:25px;
  font-weight:bold;
- color:#00ff66;
+ letter-spacing:5px;
+ color:white;
 }
 
-.numbers{
- display:flex;
- gap:15px;
-}
-
-.num{
- border:1px solid #00a844;
- padding:15px 25px;
- font-size:30px;
- color:#00ff66;
- background:#101a12;
-}
-
-.value{
- color:#00ff66;
+.step{
+ width:150px;
+ margin:-1px auto 27px;
+ padding:14px;
+ text-align:center;
+ border-radius:35px;
+ background:linear-gradient(120deg,#df9900,#ffe45a);
+ color:#211000;
  font-size:18px;
+ font-weight:900;
+ letter-spacing:3px;
+ box-shadow:0 0 15px #c47d00;
 }
 
-#timer{
- font-size:38px;
- color:#00ff66;
+.balltitle{
+ text-align:center;
+ color:#f4c84a;
+ font-size:15px;
+ font-weight:bold;
+ letter-spacing:3px;
+ margin:20px 0;
+}
+
+.balls{
+ display:flex;
+ justify-content:space-around;
+ align-items:center;
+ gap:5px;
+ margin:25px 0;
+}
+
+.ballwrap{text-align:center}
+
+.ball{
+ width:112px;
+ height:112px;
+ border:8px solid #e8bd40;
+ border-radius:50%;
+ display:grid;
+ place-items:center;
+ font-size:52px;
+ font-weight:900;
+ color:white;
+ box-shadow:0 0 18px #d99926;
+}
+
+.red{
+ background:radial-gradient(circle at 35% 25%,white 0%,#f7b3b3 17%,#ed343d 48%,#920b18 90%);
+}
+
+.green{
+ background:radial-gradient(circle at 35% 25%,white 0%,#b8ffe0 17%,#27c878 48%,#075b35 90%);
+}
+
+.vs{
+ background:linear-gradient(135deg,#e6a500,#ffe65a);
+ color:#271500;
+ padding:15px;
+ border:2px solid #b47700;
+ border-radius:15px;
+ font-weight:900;
+}
+
+.ballname{
+ margin-top:12px;
+ border:1px solid #80551e;
+ border-radius:25px;
+ padding:9px 12px;
+ font-size:11px;
+ letter-spacing:2px;
+}
+
+.info{
+ display:grid;
+ grid-template-columns:1fr 1fr 1fr;
+ border:2px solid #9a681e;
+ border-radius:15px;
+ overflow:hidden;
+ margin-top:25px;
+}
+
+.info div{
+ background:#170c05;
+ text-align:center;
+ padding:18px 3px;
+ border-right:1px dashed #9b6b25;
+}
+
+.info div:last-child{
+ background:linear-gradient(135deg,#d99100,#ffe65a);
+ color:#241300;
+ border:0;
+}
+
+.info small{
+ display:block;
+ font-size:10px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+.info strong{
+ font-size:19px;
+}
+
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-top:20px;
+}
+
+.stat{
+ background:#170d06;
+ border:2px solid #82551c;
+ border-top:4px solid #e8b82d;
+ border-radius:16px;
+ text-align:center;
+ padding:17px 3px;
+}
+
+.stat small{
+ display:block;
+ color:#e5c17a;
+ font-size:11px;
+ font-weight:bold;
+ letter-spacing:2px;
+ margin-bottom:12px;
+}
+
+.stat strong{
+ color:white;
+ font-size:20px;
 }
 
 .footer{
+ max-width:500px;
+ margin:22px auto;
  text-align:center;
- color:#68816d;
- font-size:11px;
- margin-top:25px;
+ color:#f0bd35;
+ font-size:12px;
+ font-weight:bold;
+ letter-spacing:1px;
 }
-</style></head><body><div class="terminal"><header>
-DARK_LODER_TERMINAL
-</header><div class="line">
-root@dark-loder:~$ system_status
-</div><div class="card">
-<div class="label">[ DEMO RESULT ]</div>
-<div class="result" id="result">WAITING</div>
-</div><div class="card">
-<div class="label">[ NUMBER DISPLAY ]</div><div class="numbers">
-<div class="num" id="n1">-</div>
-<div class="num" id="n2">-</div>
-</div><p class="value">
-PERIOD: <span id="period">-</span>
-</p>
-</div><div class="card">
-<div class="label">[ COUNTDOWN TIMER ]</div>
-<div id="timer">00:00</div>
-</div><div class="line">
-root@dark-loder:~$ connection_status: ONLINE
-</div><div class="footer">
-DARK LODER | DEMO DISPLAY SYSTEM
-</div></div><script type="module">
+
+@media(max-width:360px){
+ .ball{width:90px;height:90px;font-size:40px}
+ .brand{font-size:17px}
+ .result{font-size:52px}
+ .main{padding:14px 10px}
+}
+</style></head><body><div class="top">
+ <div class="icon">←</div>
+ <div class="brand">🐯 DARK LODER</div>
+ <div class="icon">◉</div>
+ <div class="icon">◷</div>
+</div><div class="main"> <div class="status">
+  <span class="ready">🟡 READY</span>
+  <span class="active">LV 1 ● ACTIVE</span>
+ </div> <div class="badge">🔥 DEMO DISPLAY 🔥</div> <div class="resultbox">
+  <div class="label">CURRENT DEMO RESULT</div>
+  <div class="result" id="result">WAITING</div>
+  <div class="divider"></div>
+  <div class="pair">
+   [ <span id="n1">-</span> & <span id="n2">-</span> ]
+  </div>
+ </div> <div class="step">STEP 1</div> <div class="balltitle">◉ NUMBER DISPLAY</div> <div class="balls">  <div class="ballwrap">
+   <div class="ball red" id="ball1">-</div>
+   <div class="ballname">BALL · 1</div>
+  </div>  <div class="vs">VS</div>  <div class="ballwrap">
+   <div class="ball green" id="ball2">-</div>
+   <div class="ballname">BALL · 2</div>
+  </div> </div> <div class="info">  <div>
+   <small>PERIOD</small>
+   <strong id="period">-</strong>
+  </div>  <div>
+   <small>MODE</small>
+   <strong>DEMO</strong>
+  </div>  <div>
+   <small>NEXT IN</small>
+   <strong id="timer">00:00</strong>
+  </div> </div> <div class="stats">  <div class="stat">
+   <small>STEP</small>
+   <strong>1</strong>
+  </div>  <div class="stat">
+   <small>STATUS</small>
+   <strong style="color:#00ed70">LIVE</strong>
+  </div>  <div class="stat">
+   <small>REGIME</small>
+   <strong>DEMO</strong>
+  </div> </div></div><div class="footer">
+◆ DARK LODER • DEMO DISPLAY SYSTEM ◆
+</div><script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -113,15 +326,15 @@ from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {getDatabase,ref,onValue}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
- authDomain: "dark-loder.firebaseapp.com",
- databaseURL: "https://dark-loder-default-rtdb.firebaseio.com",
- projectId: "dark-loder",
- storageBucket: "dark-loder.firebasestorage.app",
- messagingSenderId: "355157551938",
- appId: "1:355157551938:web:91c701680ff5fdb8a5f6db",
- measurementId: "G-DJCXGRHDY2"
+const firebaseConfig={
+ apiKey:"AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
+ authDomain:"dark-loder.firebaseapp.com",
+ databaseURL:"https://dark-loder-default-rtdb.firebaseio.com",
+ projectId:"dark-loder",
+ storageBucket:"dark-loder.firebasestorage.app",
+ messagingSenderId:"355157551938",
+ appId:"1:355157551938:web:91c701680ff5fdb8a5f6db",
+ measurementId:"G-DJCXGRHDY2"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -134,12 +347,26 @@ let running=false;
 onValue(ref(db,"display"),snap=>{
 
  const d=snap.val();
+
  if(!d)return;
 
- document.getElementById("result").textContent=d.result||"WAITING";
- document.getElementById("n1").textContent=d.number1??"-";
- document.getElementById("n2").textContent=d.number2??"-";
- document.getElementById("period").textContent=d.period||"-";
+ document.getElementById("result").textContent=
+ d.result||"WAITING";
+
+ document.getElementById("n1").textContent=
+ d.number1??"-";
+
+ document.getElementById("n2").textContent=
+ d.number2??"-";
+
+ document.getElementById("ball1").textContent=
+ d.number1??"-";
+
+ document.getElementById("ball2").textContent=
+ d.number2??"-";
+
+ document.getElementById("period").textContent=
+ d.period||"-";
 
  duration=Number(d.duration)||60;
  deadline=Number(d.deadline)||0;
@@ -149,9 +376,9 @@ onValue(ref(db,"display"),snap=>{
 
 function updateTimer(){
 
- let seconds=running
- ?Math.max(0,Math.ceil((deadline-Date.now())/1000))
- :duration;
+ let seconds=running?
+ Math.max(0,Math.ceil((deadline-Date.now())/1000)):
+ duration;
 
  document.getElementById("timer").textContent=
  String(Math.floor(seconds/60)).padStart(2,"0")+":"+
@@ -160,6 +387,7 @@ function updateTimer(){
 }
 
 setInterval(updateTimer,250);
+updateTimer();
 
 </script></body>
 </html>
