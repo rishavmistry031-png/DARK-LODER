@@ -1,0 +1,203 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK LODER - Admin</title><style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+background:#080808;
+color:white;
+font-family:Arial,sans-serif;
+padding:15px;
+}
+
+header{
+text-align:center;
+padding:25px;
+color:#e8b944;
+font-size:25px;
+font-weight:bold;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+.card{
+background:#151515;
+border:1px solid #c99b32;
+border-radius:15px;
+padding:20px;
+margin-bottom:20px;
+}
+
+h2{
+color:#e8b944;
+font-size:19px;
+margin-bottom:20px;
+}
+
+label{
+display:block;
+margin:15px 0 8px;
+color:#ccc;
+}
+
+input,select{
+width:100%;
+padding:13px;
+background:#080808;
+border:1px solid #b68b28;
+border-radius:8px;
+color:white;
+font-size:17px;
+}
+
+button{
+padding:13px;
+border:0;
+border-radius:8px;
+font-size:15px;
+font-weight:bold;
+cursor:pointer;
+margin:5px 2px;
+}
+
+.save{
+background:#e8b944;
+color:black;
+width:100%;
+}
+
+.start{
+background:#00bd70;
+color:white;
+}
+
+.stop{
+background:#d93434;
+color:white;
+}
+
+.reset{
+background:#e8b944;
+color:black;
+}
+
+.status{
+text-align:center;
+color:#00e58a;
+margin:12px;
+}
+
+</style></head><body><header>🐯 DARK LODER</header><div class="container"><div class="card"><h2>⚙️ CONTROL DASHBOARD</h2><label>Select Result</label>
+<select id="result">
+
+<option value="BIG">BIG</option>
+<option value="SMALL">SMALL</option>
+</select><label>Number 1</label>
+<input type="number" id="num1" min="0" max="9" value="6">
+
+<label>Number 2</label>
+<input type="number" id="num2" min="0" max="9" value="3">
+
+<label>Period Number</label>
+<input type="number" id="period" value="50567">
+
+<label>Timer (Seconds)</label>
+<input type="number" id="duration" value="60" min="1">
+
+<button class="save" onclick="saveData()">
+SAVE CHANGES
+</button></div><div class="card"><h2>⏱ TIMER CONTROL</h2><div class="status" id="status">
+TIMER STOPPED
+</div><button class="start" onclick="startTimer()">START</button>
+
+<button class="stop" onclick="stopTimer()">STOP</button>
+
+<button class="reset" onclick="resetTimer()">RESET</button>
+
+</div></div><script>
+
+let seconds=60;
+let interval=null;
+
+function saveData(){
+
+let n1=Number(document.getElementById("num1").value);
+let n2=Number(document.getElementById("num2").value);
+let period=document.getElementById("period").value;
+let duration=Number(document.getElementById("duration").value);
+
+if(n1<0 || n1>9 || n2<0 || n2>9 ||
+!Number.isInteger(n1) || !Number.isInteger(n2) ||
+!period || duration<1 || !Number.isInteger(duration)){
+alert("Please enter valid values");
+return;
+}
+
+let data={
+result:document.getElementById("result").value,
+num1:n1,
+num2:n2,
+period:period,
+duration:duration
+};
+
+localStorage.setItem("darkLoderData",JSON.stringify(data));
+
+seconds=duration;
+
+alert("Settings saved successfully!");
+
+}
+
+function startTimer(){
+
+if(interval!==null)return;
+
+document.getElementById("status").innerText="TIMER RUNNING";
+
+interval=setInterval(()=>{
+
+if(seconds>0){
+seconds--;
+}else{
+seconds=Number(document.getElementById("duration").value);
+}
+
+document.getElementById("status").innerText=
+"TIMER RUNNING: "+seconds+" SEC";
+
+},1000);
+
+}
+
+function stopTimer(){
+
+clearInterval(interval);
+interval=null;
+
+document.getElementById("status").innerText="TIMER STOPPED";
+
+}
+
+function resetTimer(){
+
+stopTimer();
+
+seconds=Number(document.getElementById("duration").value);
+
+document.getElementById("status").innerText=
+"TIMER RESET: "+seconds+" SEC";
+
+}
+
+</script></body>
+</html>
