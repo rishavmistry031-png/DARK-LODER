@@ -1,28 +1,32 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DARK LODER Admin</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARK LODER ADMIN</title>
 <style>
-body{background:#090d18;color:white;font-family:Arial;padding:20px}
-.box{max-width:420px;margin:20px auto;background:#172238;padding:22px;border-radius:15px}
+body{background:#090d18;color:white;font-family:Arial;padding:15px}
+.box{max-width:480px;margin:20px auto;background:#172238;padding:20px;border-radius:15px}
 h2{text-align:center;color:#00eaff}
-input,select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:16px}
+input,select,button{width:100%;padding:13px;margin:7px 0;border:0;border-radius:8px;font-size:15px}
 button{background:#00c9a7;color:#06131b;font-weight:bold}
+.approve{background:#00c978}
+.reject{background:#e74c3c;color:white}
 .stop{background:#ffb52e}
 .logout{background:#e74c3c;color:white}
+.device{background:#0b1425;padding:12px;margin:12px 0;border:1px solid #00c9a7;border-radius:10px;overflow-wrap:anywhere}
 #status{text-align:center;color:#00ff9d}
+small{color:#b9c8dc}
 </style>
 </head>
-<body>
-<div class="box">
-<h2>DARK LODER ADMIN</h2><div id="login">
+<body><div class="box">
+<h2>🐯 DARK LODER ADMIN</h2><div id="login">
 <input id="email" type="email" placeholder="Admin Email">
 <input id="password" type="password" placeholder="Admin Password">
 <button id="loginBtn">LOGIN</button>
-</div><div id="panel" hidden>
-<label>Result</label>
+</div><div id="panel" hidden><h3>📱 DEVICE APPROVAL</h3>
+<div id="requests">Loading devices...</div><hr><h3>DEMO DISPLAY CONTROL</h3><label>Result</label>
 <select id="result">
+
 <option value="BIG">BIG</option>
 <option value="SMALL">SMALL</option>
 </select><label>Number 1</label>
@@ -43,76 +47,162 @@ button{background:#00c9a7;color:#06131b;font-weight:bold}
 <button class="stop" id="resetBtn">RESET TIMER</button>
 <button class="logout" id="logoutBtn">LOGOUT</button>
 
-</div>
-<p id="status">Please login</p>
+</div><p id="status">Please login</p>
 </div><script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getDatabase,ref,set,get} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
-import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {initializeApp}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
- authDomain: "dark-loder.firebaseapp.com",
- databaseURL: "https://dark-loder-default-rtdb.firebaseio.com",
- projectId: "dark-loder",
- storageBucket: "dark-loder.firebasestorage.app",
- messagingSenderId: "355157551938",
- appId: "1:355157551938:web:91c701680ff5fdb8a5f6db",
- measurementId: "G-DJCXGRHDY2"
+import {
+ getDatabase,ref,set,get,onValue
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+
+import {
+ getAuth,onAuthStateChanged,
+ signInWithEmailAndPassword,signOut
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
+ authDomain:"dark-loder.firebaseapp.com",
+ databaseURL:"https://dark-loder-default-rtdb.firebaseio.com",
+ projectId:"dark-loder",
+ storageBucket:"dark-loder.firebasestorage.app",
+ messagingSenderId:"355157551938",
+ appId:"1:355157551938:web:91c701680ff5fdb8a5f6db",
+ measurementId:"G-DJCXGRHDY2"
 };
+
+const ADMIN_UID="81CJlDvc97boUSTaF5CiZ2SLa8N2";
 
 const app=initializeApp(firebaseConfig);
 const db=getDatabase(app);
 const auth=getAuth(app);
-const displayRef=ref(db,"display");
 
 const $=id=>document.getElementById(id);
 const status=m=>$("status").textContent=m;
 
+const displayRef=ref(db,"display");
+let requestsStarted=false;
+
 onAuthStateChanged(auth,user=>{
- $("login").hidden=!!user;
- $("panel").hidden=!user;
- status(user?"Admin logged in":"Please login");
- if(user)loadData();
+ const isAdmin=!!user && user.uid===ADMIN_UID;
+
+ $("login").hidden=isAdmin;
+ $("panel").hidden=!isAdmin;
+
+ if(isAdmin){
+  status("Admin logged in");
+  loadData();
+  loadRequests();
+ }else{
+  status(user?"Wrong admin account":"Please login");
+  $("panel").hidden=true;
+ }
 });
 
+$("loginBtn").onclick=async()=>{
+ try{
+  await signInWithEmailAndPassword(
+   auth,$("email").value,$("password").value
+  );
+ }catch(e){status("Login failed: "+e.message);}
+};
+
 async function loadData(){
- const snap=await get(displayRef);
- if(!snap.exists())return;
- const d=snap.val();
- $("result").value=d.result||"BIG";
- $("number1").value=d.number1??1;
- $("number2").value=d.number2??2;
- $("period").value=d.period||"50567";
- $("duration").value=d.duration||60;
+ try{
+  const snap=await get(displayRef);
+  if(!snap.exists())return;
+  const d=snap.val();
+  $("result").value=d.result||"BIG";
+  $("number1").value=d.number1??1;
+  $("number2").value=d.number2??2;
+  $("period").value=d.period||"50567";
+  $("duration").value=d.duration||60;
+ }catch(e){status(e.message);}
+}
+
+function loadRequests(){
+ if(requestsStarted)return;
+ requestsStarted=true;
+
+ onValue(ref(db,"deviceRequests"),snap=>{
+  const data=snap.val()||{};
+  const list=$("requests");
+  list.innerHTML="";
+
+  const ids=Object.keys(data);
+
+  if(ids.length===0){
+   list.textContent="No device requests yet.";
+   return;
+  }
+
+  ids.forEach(uid=>{
+   const item=data[uid];
+   const card=document.createElement("div");
+   card.className="device";
+
+   const title=document.createElement("b");
+   title.textContent="DEVICE ID: "+uid;
+
+   const info=document.createElement("p");
+   info.textContent="Status: "+(item.status||"unknown");
+
+   const approve=document.createElement("button");
+   approve.className="approve";
+   approve.textContent="APPROVE";
+   approve.onclick=()=>approveDevice(uid);
+
+   const reject=document.createElement("button");
+   reject.className="reject";
+   reject.textContent="REJECT";
+   reject.onclick=()=>rejectDevice(uid);
+
+   card.append(title,info,approve,reject);
+   list.appendChild(card);
+  });
+ },e=>status("Request load error: "+e.message));
+}
+
+async function approveDevice(uid){
+ try{
+  await set(ref(db,"approvedDevices/"+uid),true);
+  status("Device approved!");
+ }catch(e){status("Approve failed: "+e.message);}
+}
+
+async function rejectDevice(uid){
+ try{
+  await set(ref(db,"approvedDevices/"+uid),false);
+  status("Device rejected!");
+ }catch(e){status("Reject failed: "+e.message);}
 }
 
 async function save(data){
- if(!auth.currentUser){status("Login required");return;}
+ if(!auth.currentUser||auth.currentUser.uid!==ADMIN_UID){
+  status("Admin login required");return;
+ }
  try{
   await set(displayRef,data);
   status("Saved successfully");
  }catch(e){status(e.message);}
 }
 
-$("loginBtn").onclick=async()=>{
- try{
-  await signInWithEmailAndPassword(auth,$("email").value,$("password").value);
- }catch(e){status("Login failed: "+e.message);}
-};
-
 $("saveBtn").onclick=()=>{
  const n1=Number($("number1").value);
  const n2=Number($("number2").value);
  const duration=Number($("duration").value);
+
  if(!Number.isInteger(n1)||n1<0||n1>9||
-    !Number.isInteger(n2)||n2<0||n2>9||
-    !Number.isInteger(duration)||duration<1||duration>3600){
+ !Number.isInteger(n2)||n2<0||n2>9||
+ !Number.isInteger(duration)||duration<1||duration>3600){
   status("Check number and duration values");return;
  }
+
  save({
   result:$("result").value,
-  number1:n1,number2:n2,
+  number1:n1,
+  number2:n2,
   period:$("period").value,
   duration,
   running:false,
@@ -121,28 +211,41 @@ $("saveBtn").onclick=()=>{
 };
 
 $("startBtn").onclick=async()=>{
- const snap=await get(displayRef);
- const d=snap.val()||{};
- const duration=Number($("duration").value);
- if(!Number.isInteger(duration)||duration<1||duration>3600){
-  status("Invalid duration");return;
- }
- await save({...d,duration,running:true,deadline:Date.now()+duration*1000});
+ try{
+  const snap=await get(displayRef);
+  const d=snap.val()||{};
+  const duration=Number($("duration").value);
+
+  if(!Number.isInteger(duration)||duration<1||duration>3600){
+   status("Invalid duration");return;
+  }
+
+  await save({...d,duration,running:true,
+   deadline:Date.now()+duration*1000});
+ }catch(e){status(e.message);}
 };
 
 $("stopBtn").onclick=async()=>{
- const snap=await get(displayRef);
- const d=snap.val()||{};
- const remaining=Math.max(0,Math.ceil(((d.deadline||0)-Date.now())/1000));
- await save({...d,running:false,duration:remaining,deadline:0});
- $("duration").value=remaining;
+ try{
+  const snap=await get(displayRef);
+  const d=snap.val()||{};
+  const remaining=Math.max(0,Math.ceil(
+   ((d.deadline||0)-Date.now())/1000
+  ));
+
+  await save({...d,running:false,duration:remaining,deadline:0});
+  $("duration").value=remaining;
+ }catch(e){status(e.message);}
 };
 
 $("resetBtn").onclick=async()=>{
- const snap=await get(displayRef);
- const d=snap.val()||{};
- const duration=Number($("duration").value)||60;
- await save({...d,duration,running:false,deadline:0});
+ try{
+  const snap=await get(displayRef);
+  const d=snap.val()||{};
+  const duration=Number($("duration").value)||60;
+
+  await save({...d,duration,running:false,deadline:0});
+ }catch(e){status(e.message);}
 };
 
 $("logoutBtn").onclick=()=>signOut(auth);
