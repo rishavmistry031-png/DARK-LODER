@@ -1,329 +1,128 @@
 <!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DARK LODER</title><style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- background:
- radial-gradient(ellipse at top,#4a2108,#100800 65%,#080503);
- color:#ffe4a0;
- font-family:Arial,sans-serif;
- padding:10px;
+ margin:0;padding:15px;
+ background:radial-gradient(ellipse at top,#4a2108,#100800 65%,#080503);
+ color:#ffe4a0;font-family:Arial,sans-serif;
 }
-
-.top{
- max-width:500px;
- margin:auto;
- height:100px;
- display:flex;
- align-items:center;
- justify-content:space-between;
- gap:8px;
-}
-
-.icon{
- width:58px;
- height:58px;
- border:2px solid #b77a12;
- border-radius:17px;
- display:grid;
- place-items:center;
- background:#170d05;
- color:#ffce39;
- font-size:28px;
-}
-
-.brand{
- flex:1;
- text-align:center;
- font-size:22px;
- font-weight:900;
- color:#ffcf38;
- text-shadow:0 0 15px #d58b00;
- letter-spacing:2px;
-}
-
-.main{
- max-width:500px;
- margin:auto;
- padding:18px 15px;
- border:3px solid #e9b82d;
- border-radius:38px;
+.card{
+ max-width:480px;margin:35px auto;padding:25px 18px;
+ border:2px solid #dcae36;border-radius:25px;
  background:linear-gradient(145deg,#160c04,#251306,#100802);
- box-shadow:0 0 25px #d68c2470;
+ box-shadow:0 0 25px #d68c2470;text-align:center;
 }
-
-.status{
- display:flex;
- align-items:center;
- justify-content:space-between;
- background:#120a05;
- border:1px solid #79501a;
- border-radius:40px;
- padding:13px;
- font-size:13px;
- font-weight:bold;
- letter-spacing:2px;
-}
-
-.ready{color:#fff0a8}
-
-.active{
- background:linear-gradient(120deg,#e49b00,#ffe95a);
- color:#291600;
- border-radius:30px;
- padding:13px;
-}
-
-.badge{
- margin:23px auto 28px;
- text-align:center;
- border:2px solid #c99432;
- border-radius:35px;
- padding:14px;
- max-width:250px;
- font-size:13px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.resultbox{
- background:#150b05;
- border:2px solid #76501e;
- border-radius:25px;
- padding:25px 10px;
- text-align:center;
- box-shadow:inset 0 0 20px #000;
-}
-
-.label{
- font-size:13px;
- letter-spacing:3px;
- color:#e4c17b;
-}
-
-.result{
- font-size:65px;
- font-weight:900;
- color:#ffca31;
- text-shadow:0 0 18px #d18a00;
- margin:20px 0;
-}
-
-.divider{
- border-top:2px dashed #775329;
- margin:15px 12px;
-}
-
-.pair{
- font-size:25px;
- font-weight:bold;
- letter-spacing:5px;
- color:white;
-}
-
-.step{
- width:150px;
- margin:-1px auto 27px;
- padding:14px;
- text-align:center;
- border-radius:35px;
+h2{color:#ffcf38;letter-spacing:2px}
+.gold{color:#ffcf38}
+button{
+ width:100%;padding:15px;margin-top:15px;
+ border:0;border-radius:12px;
  background:linear-gradient(120deg,#df9900,#ffe45a);
- color:#211000;
- font-size:18px;
- font-weight:900;
- letter-spacing:3px;
- box-shadow:0 0 15px #c47d00;
+ color:#211000;font-weight:bold;font-size:15px;
 }
-
-.balltitle{
- text-align:center;
- color:#f4c84a;
- font-size:15px;
- font-weight:bold;
- letter-spacing:3px;
- margin:20px 0;
+.telegram{
+ display:block;margin-top:14px;padding:15px;
+ border-radius:12px;background:#168bd0;
+ color:white;text-decoration:none;font-weight:bold;
 }
-
-.balls{
- display:flex;
- justify-content:space-around;
- align-items:center;
- gap:5px;
- margin:25px 0;
+#deviceId{
+ background:#080503;border:1px solid #a77a29;
+ border-radius:10px;padding:15px;overflow-wrap:anywhere;
+ color:white;margin:15px 0;
 }
-
+#mainSite{display:none}
+.top,.main,.footer{max-width:500px;margin:15px auto}
+.top{text-align:center;font-size:22px;color:#ffcf38;font-weight:bold}
+.main{
+ padding:20px 15px;border:3px solid #e9b82d;
+ border-radius:30px;background:#170c05;
+}
+.status,.badge,.resultbox,.step,.info,.stats .stat{
+ padding:15px;border:1px solid #9a681e;border-radius:15px;
+ margin:12px 0;text-align:center;
+}
+.status{display:flex;justify-content:space-between}
+.active{color:#ffe45a}
+.badge{color:#ffcf38}
+.label{font-size:13px;letter-spacing:3px}
+.result{font-size:55px;font-weight:900;color:#ffca31;margin:20px}
+.pair{font-size:24px;text-align:center}
+.step{background:#df9900;color:#211000;font-weight:bold}
+.balltitle{text-align:center;margin:20px;color:#f4c84a}
+.balls{display:flex;justify-content:space-around;align-items:center}
 .ballwrap{text-align:center}
-
 .ball{
- width:112px;
- height:112px;
- border:8px solid #e8bd40;
- border-radius:50%;
- display:grid;
- place-items:center;
- font-size:52px;
- font-weight:900;
- color:white;
- box-shadow:0 0 18px #d99926;
+ width:90px;height:90px;border:6px solid #e8bd40;
+ border-radius:50%;display:grid;place-items:center;
+ font-size:40px;color:white;font-weight:bold;
 }
+.red{background:#c91d2c}
+.green{background:#159b59}
+.vs{color:#ffcf38;font-weight:bold}
+.ballname{font-size:11px;margin-top:8px}
+.info,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.info div,.stats div{background:#100802;padding:12px 3px;text-align:center}
+.info small,.stats small{display:block;font-size:10px;margin-bottom:8px}
+.footer{text-align:center;color:#f0bd35;font-size:12px}
+#error{color:#ff7777}
+</style></head><body><!-- DEVICE APPROVAL PAGE --><div class="card" id="approvalPage">
+ <h2>🔐 SECURE CONNECTION ACTIVE</h2>
+ <p>DEVICE → APPROVAL → ACCESS</p>
+ <h2 class="gold">DARK LODER PASS</h2>
+ <h3 id="approvalStatus">NOT APPROVED</h3> <p>YOUR DEVICE ID</p>
+ <div id="deviceId">Connecting...</div><button id="copyBtn" disabled>COPY DEVICE ID</button>
 
-.red{
- background:radial-gradient(circle at 35% 25%,white 0%,#f7b3b3 17%,#ed343d 48%,#920b18 90%);
-}
+<a class="telegram"
+href="https://t.me/+wgZOAjA1P_BkM2U1"
+target="_blank">JOIN TELEGRAM CHANNEL</a>
 
-.green{
- background:radial-gradient(circle at 35% 25%,white 0%,#b8ffe0 17%,#27c878 48%,#075b35 90%);
-}
-
-.vs{
- background:linear-gradient(135deg,#e6a500,#ffe65a);
- color:#271500;
- padding:15px;
- border:2px solid #b47700;
- border-radius:15px;
- font-weight:900;
-}
-
-.ballname{
- margin-top:12px;
- border:1px solid #80551e;
- border-radius:25px;
- padding:9px 12px;
- font-size:11px;
- letter-spacing:2px;
-}
-
-.info{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- border:2px solid #9a681e;
- border-radius:15px;
- overflow:hidden;
- margin-top:25px;
-}
-
-.info div{
- background:#170c05;
- text-align:center;
- padding:18px 3px;
- border-right:1px dashed #9b6b25;
-}
-
-.info div:last-child{
- background:linear-gradient(135deg,#d99100,#ffe65a);
- color:#241300;
- border:0;
-}
-
-.info small{
- display:block;
- font-size:10px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-
-.info strong{
- font-size:19px;
-}
-
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:10px;
- margin-top:20px;
-}
-
-.stat{
- background:#170d06;
- border:2px solid #82551c;
- border-top:4px solid #e8b82d;
- border-radius:16px;
- text-align:center;
- padding:17px 3px;
-}
-
-.stat small{
- display:block;
- color:#e5c17a;
- font-size:11px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-
-.stat strong{
- color:white;
- font-size:20px;
-}
-
-.footer{
- max-width:500px;
- margin:22px auto;
- text-align:center;
- color:#f0bd35;
- font-size:12px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-@media(max-width:360px){
- .ball{width:90px;height:90px;font-size:40px}
- .brand{font-size:17px}
- .result{font-size:52px}
- .main{padding:14px 10px}
-}
-</style></head><body><div class="top">
- <div class="icon">←</div>
- <div class="brand">🐯 DARK LODER</div>
- <div class="icon">◉</div>
- <div class="icon">◷</div>
-</div><div class="main"> <div class="status">
-  <span class="ready">🟡 READY</span>
-  <span class="active">LV 1 ● ACTIVE</span>
- </div> <div class="badge">🔥 DEMO DISPLAY 🔥</div> <div class="resultbox">
-  <div class="label">CURRENT DEMO RESULT</div>
-  <div class="result" id="result">WAITING</div>
-  <div class="divider"></div>
-  <div class="pair">
-   [ <span id="n1">-</span> & <span id="n2">-</span> ]
+ <h3 id="waiting">WAITING FOR ADMIN APPROVAL...</h3>
+ <p id="error"></p>
+</div><!-- MAIN WEBSITE --><div id="mainSite"> <div class="top">🐯 DARK LODER</div> <div class="main">
+  <div class="status">
+   <span>🟡 READY</span>
+   <span class="active">LV 1 ● ACTIVE</span>
+  </div>  <div class="badge">🔥 DEMO DISPLAY 🔥</div>  <div class="resultbox">
+   <div class="label">CURRENT DEMO RESULT</div>
+   <div class="result" id="result">WAITING</div>
+   <hr>
+   <div class="pair">
+    [ <span id="n1">-</span> & <span id="n2">-</span> ]
+   </div>
+  </div>  <div class="step">STEP 1</div>  <div class="balltitle">◉ NUMBER DISPLAY</div>  <div class="balls">
+   <div class="ballwrap">
+    <div class="ball red" id="ball1">-</div>
+    <div class="ballname">BALL · 1</div>
+   </div>   <div class="vs">VS</div>   <div class="ballwrap">
+    <div class="ball green" id="ball2">-</div>
+    <div class="ballname">BALL · 2</div>
+   </div>
+  </div>  <div class="info">
+   <div><small>PERIOD</small><strong id="period">-</strong></div>
+   <div><small>MODE</small><strong>DEMO</strong></div>
+   <div><small>NEXT IN</small><strong id="timer">00:00</strong></div>
+  </div>  <div class="stats">
+   <div class="stat"><small>STEP</small><strong>1</strong></div>
+   <div class="stat"><small>STATUS</small><strong>LIVE</strong></div>
+   <div class="stat"><small>REGIME</small><strong>DEMO</strong></div>
   </div>
- </div> <div class="step">STEP 1</div> <div class="balltitle">◉ NUMBER DISPLAY</div> <div class="balls">  <div class="ballwrap">
-   <div class="ball red" id="ball1">-</div>
-   <div class="ballname">BALL · 1</div>
-  </div>  <div class="vs">VS</div>  <div class="ballwrap">
-   <div class="ball green" id="ball2">-</div>
-   <div class="ballname">BALL · 2</div>
-  </div> </div> <div class="info">  <div>
-   <small>PERIOD</small>
-   <strong id="period">-</strong>
-  </div>  <div>
-   <small>MODE</small>
-   <strong>DEMO</strong>
-  </div>  <div>
-   <small>NEXT IN</small>
-   <strong id="timer">00:00</strong>
-  </div> </div> <div class="stats">  <div class="stat">
-   <small>STEP</small>
-   <strong>1</strong>
-  </div>  <div class="stat">
-   <small>STATUS</small>
-   <strong style="color:#00ed70">LIVE</strong>
-  </div>  <div class="stat">
-   <small>REGIME</small>
-   <strong>DEMO</strong>
-  </div> </div></div><div class="footer">
-◆ DARK LODER • DEMO DISPLAY SYSTEM ◆
+ </div> <div class="footer">◆ DARK LODER • DEMO DISPLAY SYSTEM ◆</div>
 </div><script type="module">
 
 import {initializeApp}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 
-import {getDatabase,ref,onValue}
+import {
+ getAuth,signInAnonymously,onAuthStateChanged
+}
+from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+import {
+ getDatabase,ref,set,onValue
+}
 from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
 const firebaseConfig={
@@ -338,56 +137,120 @@ const firebaseConfig={
 };
 
 const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
 const db=getDatabase(app);
 
-let deadline=0;
-let duration=60;
-let running=false;
+const approvalPage=document.getElementById("approvalPage");
+const mainSite=document.getElementById("mainSite");
+const deviceIdBox=document.getElementById("deviceId");
+const errorBox=document.getElementById("error");
 
-onValue(ref(db,"display"),snap=>{
+let deviceId="";
 
- const d=snap.val();
+document.getElementById("copyBtn").onclick=async()=>{
+ try{
+  await navigator.clipboard.writeText(deviceId);
+  document.getElementById("copyBtn").textContent="COPIED ✓";
+ }catch(e){
+  errorBox.textContent="Copy failed. Select and copy the ID manually.";
+ }
+};
 
- if(!d)return;
+signInAnonymously(auth).catch(e=>{
+ errorBox.textContent="Login error: "+e.message;
+});
 
- document.getElementById("result").textContent=
- d.result||"WAITING";
+onAuthStateChanged(auth,async(user)=>{
 
- document.getElementById("n1").textContent=
- d.number1??"-";
+ if(!user)return;
 
- document.getElementById("n2").textContent=
- d.number2??"-";
+ deviceId=user.uid;
+ deviceIdBox.textContent=deviceId;
+ document.getElementById("copyBtn").disabled=false;
 
- document.getElementById("ball1").textContent=
- d.number1??"-";
+ const requestRef=ref(db,"deviceRequests/"+deviceId);
 
- document.getElementById("ball2").textContent=
- d.number2??"-";
+ try{
+  await set(requestRef,{
+   deviceId:deviceId,
+   status:"pending",
+   createdAt:Date.now()
+  });
+ }catch(e){
+  errorBox.textContent="Request error: "+e.message;
+  return;
+ }
 
- document.getElementById("period").textContent=
- d.period||"-";
+ onValue(ref(db,"approvedDevices/"+deviceId),snap=>{
 
- duration=Number(d.duration)||60;
- deadline=Number(d.deadline)||0;
- running=!!d.running;
+  const approved=snap.val();
+
+  if(approved===true){
+   approvalPage.style.display="none";
+   mainSite.style.display="block";
+   loadDisplay();
+  }
+  else if(approved===false){
+   mainSite.style.display="none";
+   approvalPage.style.display="block";
+   document.getElementById("approvalStatus").textContent="REJECTED";
+   document.getElementById("waiting").textContent="ACCESS DENIED";
+  }
+  else{
+   mainSite.style.display="none";
+   approvalPage.style.display="block";
+   document.getElementById("approvalStatus").textContent="NOT APPROVED";
+   document.getElementById("waiting").textContent="WAITING FOR ADMIN APPROVAL...";
+  }
+
+ },e=>{
+  errorBox.textContent="Approval check failed: "+e.message;
+ });
 
 });
 
-function updateTimer(){
+let displayStarted=false;
 
- let seconds=running?
- Math.max(0,Math.ceil((deadline-Date.now())/1000)):
- duration;
+function loadDisplay(){
 
- document.getElementById("timer").textContent=
- String(Math.floor(seconds/60)).padStart(2,"0")+":"+
- String(seconds%60).padStart(2,"0");
+ if(displayStarted)return;
+ displayStarted=true;
+
+ let deadline=0;
+ let duration=60;
+ let running=false;
+
+ onValue(ref(db,"display"),snap=>{
+
+  const d=snap.val();
+  if(!d)return;
+
+  document.getElementById("result").textContent=d.result||"WAITING";
+  document.getElementById("n1").textContent=d.number1??"-";
+  document.getElementById("n2").textContent=d.number2??"-";
+  document.getElementById("ball1").textContent=d.number1??"-";
+  document.getElementById("ball2").textContent=d.number2??"-";
+  document.getElementById("period").textContent=d.period||"-";
+
+  duration=Number(d.duration)||60;
+  deadline=Number(d.deadline)||0;
+  running=!!d.running;
+
+ });
+
+ setInterval(()=>{
+
+  let seconds=running?
+   Math.max(0,Math.ceil((deadline-Date.now())/1000)):
+   duration;
+
+  document.getElementById("timer").textContent=
+   String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+   String(seconds%60).padStart(2,"0");
+
+ },250);
 
 }
-
-setInterval(updateTimer,250);
-updateTimer();
 
 </script></body>
 </html>
