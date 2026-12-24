@@ -1,583 +1,363 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DARK LODER</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DARK LODER</title>
+
+<style>
 *{box-sizing:border-box}
-
 body{
- margin:0;
- padding:10px;
- background:radial-gradient(ellipse at top,#492006,#100700 65%,#050302);
- color:#ffe6a0;
+ margin:0;background:#020611;color:white;
  font-family:Arial,sans-serif;
+ background-image:
+ linear-gradient(rgba(0,30,90,.12) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(0,30,90,.12) 1px,transparent 1px);
+ background-size:30px 30px;
 }
-
-.top{
- max-width:500px;
- margin:10px auto 18px;
- display:flex;
- justify-content:space-between;
- align-items:center;
- gap:8px;
+:root{--blue:#087bff;--cyan:#00c8ff;--green:#00ff65}
+header{
+ display:flex;align-items:center;justify-content:space-between;
+ padding:16px 14px;border-bottom:2px solid var(--blue);
+ box-shadow:0 0 20px #006eff;
+ background:#030a18;
 }
-
-.brand{
- flex:1;
- text-align:center;
- font-size:25px;
- font-weight:900;
- font-style:italic;
- color:#ffcf35;
- text-shadow:0 0 15px #e99c00;
+.logo{font-size:27px;font-weight:900;letter-spacing:2px;
+ text-shadow:0 0 12px #168bff}
+.online{color:var(--green);border:1px solid var(--blue);
+ padding:10px 15px;border-radius:15px;font-weight:bold}
+.container{padding:14px;max-width:1100px;margin:auto}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.card{
+ background:#030b1a;border:1px solid var(--blue);
+ border-radius:16px;padding:14px;
+ box-shadow:0 0 12px #004cff55;
 }
-
-.icon{
- width:52px;
- height:52px;
- display:grid;
- place-items:center;
- border:2px solid #b77a12;
- border-radius:15px;
- background:#160b04;
- color:#ffd33d;
- font-size:25px;
+.label{font-size:12px;color:#9bcaff}
+.value{font-size:21px;font-weight:bold;margin-top:7px}
+.green{color:var(--green)}
+.blue{color:var(--cyan)}
+.terminal{
+ margin-top:18px;background:#000;
+ border:2px solid #087bff;border-radius:20px;
+ padding:16px;min-height:260px;
+ box-shadow:0 0 20px #006eff;
+ font-family:monospace;overflow:hidden;
 }
-
-.panel{
- max-width:500px;
- margin:15px auto;
- padding:18px 13px;
- border:3px solid #e8b52d;
- border-radius:35px;
- background:linear-gradient(145deg,#160b03,#251205,#0c0602);
- box-shadow:0 0 25px #d68c2470;
+.terminal-title{color:#00aaff;margin-bottom:15px}
+#terminalText{color:#00ff65;line-height:1.6;
+ white-space:pre-wrap;overflow-wrap:anywhere}
+.cursor{display:inline-block;width:9px;height:17px;
+ background:#00ff65;animation:blink .7s infinite}
+@keyframes blink{50%{opacity:0}}
+.globe-area{
+ height:260px;display:flex;justify-content:center;
+ align-items:center;position:relative;overflow:hidden;
 }
-
-/* APPROVAL */
-
-.approval{
- max-width:500px;
- margin:15px auto;
- padding:22px 15px;
- border:3px solid #e8b52d;
- border-radius:28px;
- background:linear-gradient(145deg,#160b03,#251205,#0c0602);
- box-shadow:0 0 25px #d68c2470;
- text-align:center;
+.globe{
+ width:185px;height:185px;border-radius:50%;
+ border:2px solid #00aaff;
+ background:
+ radial-gradient(circle at 35% 30%,#168bff,#031a55 60%,#000);
+ box-shadow:0 0 20px #008cff,0 0 55px #005dff;
+ position:relative;animation:rotate 12s linear infinite;
 }
-
-.approval h2{
- color:#ffca35;
- font-size:20px;
+.globe:before,.globe:after{
+ content:"";position:absolute;inset:12px;
+ border:1px solid #24cfff;border-radius:50%;
+ transform:rotateY(60deg);
+ box-shadow:0 0 10px #008cff;
 }
-
-.approvalStatus{
- display:inline-block;
- padding:12px 25px;
- border:2px solid #dba500;
- border-radius:30px;
- color:#ffdc48;
- font-weight:bold;
- margin:12px 0;
+.globe:after{transform:rotateY(-60deg)}
+.globe-lines{
+ position:absolute;inset:0;border-radius:50%;
+ border-top:1px solid #00caff;
+ border-bottom:1px solid #00caff;
+ transform:rotate(25deg);
 }
-
-.deviceid{
- padding:14px;
- background:#080503;
- border:1px solid #b77a12;
- border-radius:12px;
- color:white;
- overflow-wrap:anywhere;
- margin:12px 0;
+@keyframes rotate{to{transform:rotate(360deg)}}
+.results{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+ align-items:center;margin-top:10px;
 }
-
-button{
- cursor:pointer;
-}
-
-.copy{
- width:100%;
- padding:14px;
- border:0;
- border-radius:12px;
- background:linear-gradient(120deg,#df9900,#ffe45a);
- color:#211000;
- font-weight:900;
- font-size:15px;
-}
-
-.telegram{
- display:block;
- margin-top:13px;
- padding:14px;
- border-radius:30px;
- background:#168bd0;
- color:white;
- text-decoration:none;
- font-weight:bold;
-}
-
-.waiting{
- color:#ffca35;
- font-weight:bold;
- margin-top:22px;
-}
-
-/* MAIN DESIGN */
-
-#mainSite{display:none}
-
-.headerlogo{
- text-align:center;
- font-size:29px;
- font-weight:900;
- font-style:italic;
- color:#ffca35;
- text-shadow:0 0 15px #e5a000;
- margin:5px 0 18px;
-}
-
-.status{
- display:flex;
- justify-content:space-between;
- align-items:center;
- padding:13px;
- border:2px solid #5f4218;
- border-radius:35px;
- background:#100902;
- font-weight:bold;
-}
-
-.ready{color:#ffe7a0}
-
-.active{
- background:linear-gradient(120deg,#d99400,#ffe45a);
- color:#211000;
- padding:12px;
- border-radius:30px;
-}
-
-.badge{
- text-align:center;
- margin:23px 0;
- color:#ffcf38;
- font-size:16px;
- font-weight:bold;
- letter-spacing:3px;
-}
-
-.resultbox{
- text-align:center;
- padding:25px 10px;
- border:2px solid #705020;
- border-radius:27px;
- background:linear-gradient(145deg,#160c05,#0c0602);
-}
-
-.label{
- font-size:13px;
- letter-spacing:3px;
- color:#e5ca91;
-}
-
-.result{
- margin:20px 0;
- font-size:68px;
- font-weight:900;
- color:#ffca31;
- text-shadow:0 0 20px #d18a00;
-}
-
-.divider{
- border-top:2px dashed #775329;
- margin:15px 12px;
-}
-
-.pair{
- font-size:27px;
- font-weight:bold;
- letter-spacing:6px;
- color:white;
-}
-
-.step{
- width:150px;
- margin:-1px auto 25px;
- padding:14px;
- text-align:center;
- border-radius:35px;
- background:linear-gradient(120deg,#df9900,#ffe45a);
- color:#211000;
- font-size:18px;
- font-weight:900;
- box-shadow:0 0 15px #c47d00;
-}
-
-.balltitle{
- text-align:center;
- color:#f4c84a;
- font-size:14px;
- font-weight:bold;
- letter-spacing:2px;
- margin:22px 0;
-}
-
-.balls{
- display:flex;
- justify-content:space-around;
- align-items:center;
- gap:5px;
- margin:25px 0;
-}
-
-.ballwrap{text-align:center}
-
-.hex{
- width:130px;
- height:145px;
- display:grid;
- place-items:center;
- clip-path:polygon(50% 0%,100% 27%,100% 73%,50% 100%,0 73%,0 27%);
- background:linear-gradient(145deg,#fff0a0,#d99b14,#67400b);
- filter:drop-shadow(0 0 10px #e9b52d);
- padding:7px;
-}
-
+.ball-box{text-align:center}
 .ball{
- width:100%;
- height:100%;
- clip-path:polygon(50% 0%,100% 27%,100% 73%,50% 100%,0 73%,0 27%);
- display:grid;
- place-items:center;
- font-size:54px;
- font-weight:900;
- color:white;
- text-shadow:0 2px 5px #000;
+ width:125px;height:125px;border-radius:50%;
+ margin:auto;display:flex;align-items:center;
+ justify-content:center;font-size:48px;font-weight:bold;
+ color:white;border:7px solid #b8eaff;
+ box-shadow:0 0 25px currentColor,inset 0 0 20px #fff;
 }
-
-.red{
- background:radial-gradient(circle at 40% 30%,#fff 0%,#ffbaba 15%,#ef3440 48%,#8e0015 90%);
+.redball{background:radial-gradient(circle,#ffb1b1,#ff001e 65%,#790000)}
+.greenball{background:radial-gradient(circle,#c1ffcf,#00dc65 65%,#005b24)}
+.ball-name{margin-top:10px;color:#8ddaff;font-weight:bold}
+.vs{font-size:25px;color:#00bfff;text-align:center;font-weight:bold}
+.tags{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.tag{
+ border:1px solid #087bff;background:#030d20;
+ border-radius:12px;padding:17px;text-align:center;
+ font-size:20px;font-weight:bold;
+ box-shadow:0 0 10px #004cff55;
 }
-
-.green{
- background:radial-gradient(circle at 40% 30%,#fff 0%,#baffd9 15%,#27c878 48%,#075b35 90%);
+.bottom{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;margin-top:20px;
 }
-
-.vs{
- background:linear-gradient(135deg,#e6a500,#ffe65a);
- color:#271500;
- padding:17px;
- border:2px solid #b47700;
- border-radius:15px;
- font-weight:900;
- transform:rotate(45deg);
+.bottom .card{text-align:center}
+footer{text-align:center;color:#00baff;
+ padding:22px 5px;margin-top:15px;
+ border-top:1px solid #087bff;font-size:12px}
+button{
+ border:1px solid #008cff;background:#03152d;
+ color:#00caff;padding:12px 16px;border-radius:12px;
+ font-weight:bold;margin-top:12px;
 }
-
-.vs span{
- display:block;
- transform:rotate(-45deg);
+#approval{display:none;text-align:center;margin-top:20px}
+#deviceId{overflow-wrap:anywhere;color:#00d5ff}
+#mainContent{display:none}
+@media(max-width:420px){
+ .logo{font-size:21px}
+ .ball{width:105px;height:105px;font-size:40px}
+ .value{font-size:18px}
 }
+</style>
+</head>
 
-.ballname{
- margin-top:10px;
- border:1px solid #80551e;
- border-radius:25px;
- padding:9px;
- font-size:11px;
- letter-spacing:2px;
-}
+<body>
 
-.info{
- display:grid;
- grid-template-columns:1fr 1fr 1fr;
- border:2px solid #9a681e;
- border-radius:15px;
- overflow:hidden;
- margin-top:25px;
-}
+<header>
+ <div class="logo">DARK LODER</div>
+ <div class="online">● ONLINE</div>
+</header>
 
-.info div{
- background:#170c05;
- text-align:center;
- padding:18px 3px;
- border-right:1px dashed #9b6b25;
-}
+<div class="container">
 
-.info div:last-child{
- background:linear-gradient(135deg,#d99100,#ffe65a);
- color:#241300;
- border:0;
-}
+ <div class="cards">
+  <div class="card">
+   <div class="label">WALLET BALANCE</div>
+   <div class="value">₹0.00</div>
+  </div>
+  <div class="card">
+   <div class="label">DEVICE STATUS</div>
+   <div class="value green" id="deviceStatus">CHECKING...</div>
+  </div>
+  <div class="card">
+   <div class="label">SERVER</div>
+   <div class="value green">ONLINE</div>
+  </div>
+  <div class="card">
+   <div class="label">PERIOD</div>
+   <div class="value" id="topPeriod">------</div>
+  </div>
+ </div>
 
-.info small{
- display:block;
- font-size:10px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:12px;
-}
+ <section id="approval" class="card">
+  <h2 class="blue">SECURE CONNECTION</h2>
+  <h3 id="approvalText" class="green">WAITING FOR APPROVAL</h3>
+  <p>Your Device ID:</p>
+  <p id="deviceId">Loading...</p>
+  <button onclick="copyID()">COPY DEVICE ID</button>
+  <p>Contact Admin for device approval.</p>
+  <a href="https://t.me/+wgZOAjA1P_BkM2U1"
+  style="color:#00baff">JOIN TELEGRAM</a>
+ </section>
 
-.info strong{font-size:18px}
+ <div class="terminal">
+  <div class="terminal-title">● ● ● &nbsp; DARK LODER TERMINAL</div>
+  <div id="terminalText"></div><span class="cursor"></span>
+ </div>
 
-.stats{
- display:grid;
- grid-template-columns:repeat(3,1fr);
- gap:9px;
- margin-top:20px;
-}
+ <div class="globe-area">
+  <div class="globe"><div class="globe-lines"></div></div>
+ </div>
 
-.stat{
- background:#170d06;
- border:2px solid #82551c;
- border-top:4px solid #e8b82d;
- border-radius:16px;
- text-align:center;
- padding:17px 3px;
-}
+ <main id="mainContent">
 
-.stat small{
- display:block;
- color:#e5c17a;
- font-size:10px;
- font-weight:bold;
- letter-spacing:2px;
- margin-bottom:12px;
-}
-
-.stat strong{
- color:white;
- font-size:19px;
-}
-
-.footer{
- max-width:500px;
- margin:22px auto;
- text-align:center;
- color:#f0bd35;
- font-size:12px;
- font-weight:bold;
- letter-spacing:1px;
-}
-
-#error{color:#ff7777;font-size:12px}
-
-@media(max-width:360px){
- .hex{width:105px;height:120px}
- .ball{font-size:43px}
- .brand{font-size:19px}
- .result{font-size:55px}
-}
-</style></head><body><div class="top">
- <div class="icon">←</div>
- <div class="brand">👑 DARK LODER</div>
- <div class="icon">◉</div>
- <div class="icon">◷</div>
-</div><!-- DEVICE APPROVAL --><div class="approval" id="approvalPage"> <h2>🔐 SECURE CONNECTION ACTIVE</h2> <p>DEVICE → APPROVAL → ACCESS</p> <h2>DARK LODER PASS</h2> <div class="approvalStatus" id="approvalStatus">
- NOT APPROVED
- </div> <p>YOUR DEVICE ID</p> <div class="deviceid" id="deviceId">
- Connecting...
- </div> <button class="copy" id="copyBtn" disabled>
- COPY DEVICE ID
- </button><a class="telegram"
-href="https://t.me/+wgZOAjA1P_BkM2U1"
-target="_blank">
-JOIN TELEGRAM CHANNEL
-</a>
-
- <div class="waiting" id="waiting">
- WAITING FOR ADMIN APPROVAL...
- </div> <p id="error"></p>
-</div><!-- MAIN WEBSITE --><div id="mainSite"> <div class="panel">  <div class="headerlogo">
-   🐯 DARK LODER
-  </div>  <div class="status">
-   <span class="ready">🟡 READY</span>
-   <span class="active">LV 1 ● ACTIVE</span>
-  </div>  <div class="badge">
-   🔥 DEMO DISPLAY 🔥
-  </div>  <div class="resultbox">
-   <div class="label">CURRENT DEMO RESULT</div>   <div class="result" id="result">WAITING</div>   <div class="divider"></div>   <div class="pair">
-    [ <span id="n1">-</span> & <span id="n2">-</span> ]
+  <div class="results">
+   <div class="ball-box">
+    <div class="ball redball" id="ball1">0</div>
+    <div class="ball-name">RED BALL</div>
    </div>
-  </div>  <div class="step">STEP 1</div>  <div class="balltitle">
-   ◉ NUMBER DISPLAY
-  </div>  <div class="balls">   <div class="ballwrap">
-    <div class="hex">
-     <div class="ball red" id="ball1">-</div>
-    </div>
-    <div class="ballname">BALL · 1</div>
-   </div>   <div class="vs"><span>VS</span></div>   <div class="ballwrap">
-    <div class="hex">
-     <div class="ball green" id="ball2">-</div>
-    </div>
-    <div class="ballname">BALL · 2</div>
-   </div>  </div>  <div class="info">   <div>
-    <small>PERIOD</small>
-    <strong id="period">-</strong>
-   </div>   <div>
-    <small>MODE</small>
-    <strong>DEMO</strong>
-   </div>   <div>
-    <small>NEXT IN</small>
-    <strong id="timer">00:00</strong>
-   </div>  </div>  <div class="stats">   <div class="stat">
-    <small>STEP</small>
-    <strong>1</strong>
-   </div>   <div class="stat">
-    <small>STATUS</small>
-    <strong style="color:#00ed70">LIVE</strong>
-   </div>   <div class="stat">
-    <small>REGIME</small>
-    <strong>DEMO</strong>
-   </div>  </div> </div> <div class="footer">
-  ◆ DARK LODER • DEMO DISPLAY SYSTEM ◆
- </div></div><script type="module">
+   <div class="ball-box">
+    <div class="ball greenball" id="ball2">0</div>
+    <div class="ball-name">GREEN BALL</div>
+   </div>
+  </div>
 
-import {initializeApp}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+  <div class="tags">
+   <div class="tag" id="bigSmall">BIG / SMALL</div>
+   <div class="tag" id="redGreen">RED / GREEN</div>
+  </div>
 
-import {
- getAuth,signInAnonymously,onAuthStateChanged
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+  <div class="bottom">
+   <div class="card">
+    <div class="label">PERIOD</div>
+    <div class="value" id="period">------</div>
+   </div>
+   <div class="card">
+    <div class="label">MODE</div>
+    <div class="value blue">DEMO</div>
+   </div>
+   <div class="card">
+    <div class="label">NEXT IN</div>
+    <div class="value blue" id="timer">--:--</div>
+   </div>
+  </div>
 
-import {
- getDatabase,ref,set,onValue
-}
-from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
+  <div style="text-align:center">
+   <button onclick="location.reload()">⟳ REFRESH</button>
+  </div>
 
-const firebaseConfig={
- apiKey:"AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
- authDomain:"dark-loder.firebaseapp.com",
- databaseURL:"https://dark-loder-default-rtdb.firebaseio.com",
- projectId:"dark-loder",
- storageBucket:"dark-loder.firebasestorage.app",
- messagingSenderId:"355157551938",
- appId:"1:355157551938:web:91c701680ff5fdb8a5f6db",
- measurementId:"G-DJCXGRHDY2"
+ </main>
+</div>
+
+<footer>
+ DARK LODER SYSTEM &nbsp; ● &nbsp; POWERED BY FIREBASE
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyCabkFbehRcLHHwEce1RX7k9fbbH_cSZRw",
+ authDomain: "dark-loder.firebaseapp.com",
+ databaseURL: "https://dark-loder-default-rtdb.firebaseio.com",
+ projectId: "dark-loder",
+ storageBucket: "dark-loder.firebasestorage.app",
+ messagingSenderId: "355157551938",
+ appId: "1:355157551938:web:91c701680ff5fdb8a5f6db",
+ measurementId: "G-DJCXGRHDY2"
 };
 
-const app=initializeApp(firebaseConfig);
-const auth=getAuth(app);
-const db=getDatabase(app);
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
 
-const $=id=>document.getElementById(id);
+const ADMIN_UID = "81CJlDvc97boUSTaF5CiZ2SLa8N2";
+let myUID = "";
 
-let deviceId="";
-let displayStarted=false;
+const terminalLines = [
+ "[+] DARK LODER v3.0",
+ "[+] Initializing System...",
+ "[+] Connecting to Firebase...",
+ "[+] Checking Device Approval...",
+ "[+] Loading Features...",
+ "[+] System Ready!"
+];
 
-$("copyBtn").onclick=async()=>{
- try{
-  await navigator.clipboard.writeText(deviceId);
-  $("copyBtn").textContent="COPIED ✓";
- }catch(e){
-  $("error").textContent="Copy failed. Copy the ID manually.";
+let lineIndex=0;
+function terminalRun(){
+ const box=document.getElementById("terminalText");
+ box.textContent += terminalLines[lineIndex]+"\n";
+ lineIndex=(lineIndex+1)%terminalLines.length;
+ if(box.textContent.length>1200) box.textContent="";
+}
+terminalRun();
+setInterval(terminalRun,1800);
+
+function copyID(){
+ if(!myUID)return;
+ navigator.clipboard.writeText(myUID)
+ .then(()=>alert("Device ID Copied"))
+ .catch(()=>alert("Please copy: "+myUID));
+}
+
+function showApproved(){
+ document.getElementById("approval").style.display="none";
+ document.getElementById("mainContent").style.display="block";
+ document.getElementById("deviceStatus").textContent="APPROVED";
+}
+
+function showPending(){
+ document.getElementById("approval").style.display="block";
+ document.getElementById("mainContent").style.display="none";
+ document.getElementById("deviceStatus").textContent="PENDING";
+}
+
+auth.signInAnonymously().then(async result=>{
+ myUID=result.user.uid;
+
+ if(myUID===ADMIN_UID){
+  showApproved();
+  listenDisplay();
+  return;
  }
-};
 
-signInAnonymously(auth).catch(e=>{
- $("error").textContent="Login error: "+e.message;
-});
+ const requestRef=db.ref("deviceRequests/"+myUID);
+ const approvedRef=db.ref("approvedDevices/"+myUID);
 
-onAuthStateChanged(auth,async user=>{
-
- if(!user)return;
-
- deviceId=user.uid;
-
- $("deviceId").textContent=deviceId;
- $("copyBtn").disabled=false;
-
- try{
-
-  await set(ref(db,"deviceRequests/"+deviceId),{
-   deviceId:deviceId,
+ const snap=await requestRef.once("value");
+ if(!snap.exists()){
+  await requestRef.set({
    status:"pending",
+   deviceId:myUID,
    createdAt:Date.now()
   });
-
- }catch(e){
-
-  $("error").textContent="Request error: "+e.message;
-  return;
-
  }
 
- onValue(ref(db,"approvedDevices/"+deviceId),snap=>{
+ document.getElementById("deviceId").textContent=myUID;
+ showPending();
 
-  const approved=snap.val();
-
-  if(approved===true){
-
-   $("approvalPage").style.display="none";
-   $("mainSite").style.display="block";
-
-   loadDisplay();
-
-  }else if(approved===false){
-
-   $("mainSite").style.display="none";
-   $("approvalPage").style.display="block";
-
-   $("approvalStatus").textContent="REJECTED";
-   $("waiting").textContent="ACCESS DENIED";
-
+ approvedRef.on("value",s=>{
+  if(s.val()===true){
+   showApproved();
+   listenDisplay();
+  }else if(s.val()===false){
+   document.getElementById("approvalText").textContent="ACCESS DENIED";
+   document.getElementById("deviceStatus").textContent="REJECTED";
   }else{
-
-   $("mainSite").style.display="none";
-   $("approvalPage").style.display="block";
-
-   $("approvalStatus").textContent="NOT APPROVED";
-   $("waiting").textContent="WAITING FOR ADMIN APPROVAL...";
-
+   showPending();
   }
-
- },e=>{
-  $("error").textContent="Approval check failed: "+e.message;
  });
 
+}).catch(error=>{
+ document.getElementById("deviceStatus").textContent="ERROR";
+ document.getElementById("approvalText").textContent=error.message;
+ document.getElementById("approval").style.display="block";
 });
 
-function loadDisplay(){
-
+let displayStarted=false;
+function listenDisplay(){
  if(displayStarted)return;
  displayStarted=true;
 
- let deadline=0;
- let duration=60;
- let running=false;
-
- onValue(ref(db,"display"),snap=>{
-
+ db.ref("display").on("value",snap=>{
   const d=snap.val();
   if(!d)return;
 
-  $("result").textContent=d.result||"WAITING";
-  $("n1").textContent=d.number1??"-";
-  $("n2").textContent=d.number2??"-";
-  $("ball1").textContent=d.number1??"-";
-  $("ball2").textContent=d.number2??"-";
-  $("period").textContent=d.period||"-";
+  document.getElementById("ball1").textContent=d.number1 ?? 0;
+  document.getElementById("ball2").textContent=d.number2 ?? 0;
 
-  duration=Number(d.duration)||60;
-  deadline=Number(d.deadline)||0;
-  running=!!d.running;
+  document.getElementById("period").textContent=d.period ?? "------";
+  document.getElementById("topPeriod").textContent=d.period ?? "------";
 
+  document.getElementById("bigSmall").textContent=d.result ?? "BIG / SMALL";
+  document.getElementById("redGreen").textContent=d.color ?? "RED / GREEN";
+
+  if(d.deadline){
+   updateTimer(d.deadline);
+  }else{
+   document.getElementById("timer").textContent="--:--";
+  }
  });
-
- setInterval(()=>{
-
-  let seconds=running?
-   Math.max(0,Math.ceil((deadline-Date.now())/1000)):
-   duration;
-
-  $("timer").textContent=
-   String(Math.floor(seconds/60)).padStart(2,"0")+":"+
-   String(seconds%60).padStart(2,"0");
-
- },250);
-
 }
 
-</script></body>
+let timerInterval=null;
+function updateTimer(deadline){
+ if(timerInterval)clearInterval(timerInterval);
+
+ function tick(){
+  let left=Math.max(0,Math.floor((deadline-Date.now())/1000));
+  let m=String(Math.floor(left/60)).padStart(2,"0");
+  let s=String(left%60).padStart(2,"0");
+  document.getElementById("timer").textContent=m+":"+s;
+ }
+ tick();
+ timerInterval=setInterval(tick,1000);
+}
+</script>
+
+</body>
 </html>
